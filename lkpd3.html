@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LKPD JavaScript — String, Number, dan Konversi Data | Hilda Maulida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12101c; --panel:#1b1829; --panel2:#231f35; --line:#3a3455;
+  --gold:#d4b36a; --gold-soft:#e9d8a6; --text:#ece8f4; --muted:#a49fb8;
+  --ok:#8fd3a8; --answer:#2a2540;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 600px at 80% -10%,#2a2150 0%,transparent 60%),var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.7;font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15}
+code,pre{font-family:'JetBrains Mono',monospace}
+
+/* Hero */
+header.hero{padding:84px 0 56px;border-bottom:1px solid var(--line)}
+.school{color:var(--muted);font-size:.95rem;letter-spacing:.04em}
+.hero h1{font-size:clamp(2.6rem,7vw,4.8rem);color:var(--gold-soft);margin:14px 0 6px;font-weight:700}
+.hero .sub{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,3vw,1.8rem);color:var(--gold);font-style:italic}
+.id-card{margin-top:38px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--gold);border-radius:4px;overflow:hidden}
+.id-card div{background:var(--panel);padding:16px 20px}
+.id-card small{display:block;color:var(--muted);font-size:.8rem}
+.id-card strong{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold-soft);font-weight:600}
+.meta{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 30px;color:var(--muted);font-size:.93rem}
+.meta b{color:var(--text);font-weight:500}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(18,16,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 22px}
+nav a{color:var(--muted);text-decoration:none;font-size:.85rem;padding:6px 12px;border-radius:99px;white-space:nowrap;border:1px solid transparent}
+nav a:hover,nav a:focus-visible{color:var(--gold-soft);border-color:var(--gold);outline:none}
+
+/* Sections */
+section{padding:60px 0 8px}
+section h2{font-size:2.1rem;color:var(--gold-soft);padding-bottom:10px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+section h2 span{color:var(--gold);margin-right:10px}
+p.lead{color:var(--muted);margin-bottom:16px}
+ul.clean{list-style:none;display:grid;gap:8px}
+ul.clean li{padding-left:22px;position:relative}
+ul.clean li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--gold)}
+ol.goal{padding-left:22px;display:grid;gap:6px}
+ol.goal li::marker{color:var(--gold)}
+
+/* Code */
+pre{background:#0d0b16;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px;padding:16px 18px;overflow-x:auto;font-size:.88rem;line-height:1.7;margin:14px 0;color:#d9d3ec}
+.k{color:#c9a7ff}.s{color:#9fe0b5}.n{color:#f2c27b}.c{color:#7d7894}.f{color:#8fc4ff}
+.output{background:#0d0b16;border:1px dashed var(--ok);color:var(--ok);padding:10px 16px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.9rem;margin:8px 0 16px}
+.output em{color:var(--muted);font-style:normal;margin-right:10px}
+
+/* Tables */
+.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:4px}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:.95rem}
+th{background:var(--panel2);color:var(--gold-soft);font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600}
+tr:last-child td{border-bottom:none}
+td:first-child{color:var(--muted);width:32%}
+td.ans{background:var(--answer);color:var(--text)}
+td.ans b{color:var(--gold-soft)}
+td.ctr,th.ctr{text-align:center;width:70px}
+.chk{color:var(--ok);font-size:1.15rem}
+
+/* Answer block */
+.q{margin:18px 0 6px;color:var(--gold);font-weight:500}
+.answer{background:var(--answer);border-left:3px solid var(--ok);padding:14px 18px;border-radius:0 4px 4px 0;margin:6px 0 14px}
+.answer ol{padding-left:20px;display:grid;gap:4px}
+.hint{background:var(--panel);border:1px solid var(--line);padding:12px 16px;border-radius:4px;color:var(--muted);font-size:.93rem;margin:12px 0}
+
+footer{margin-top:70px;padding:34px 0 50px;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.9rem}
+footer strong{font-family:'Cormorant Garamond',serif;color:var(--gold-soft);font-size:1.3rem;font-weight:600}
+@media (max-width:600px){section{padding-top:44px}.hero{padding-top:56px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="school">Lembar Kerja Peserta Didik (LKPD)</p>
+    <h1>JavaScript</h1>
+    <p class="sub">String, Number, dan Konversi Data</p>
+
+    <div class="id-card">
+      <div><small>Nama</small><strong>Hilda Maulida</strong></div>
+      <div><small>Kelas / No. Absen</small><strong>X PPLG 2 / 13</strong></div>
+      <div><small>Tanggal</small><strong>29 Oktober 2026</strong></div>
+    </div>
+
+    <div class="meta">
+      <div>Satuan Pendidikan: <b>SMKN 1 Garut</b></div>
+      <div>Mata Pelajaran: <b>Dasar-Dasar Pengembangan Perangkat Lunak dan Gim</b></div>
+      <div>Kelas/Fase: <b>X / Fase E</b></div>
+      <div>Alokasi Waktu: <b>2 × 45 menit</b></div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Navigasi bagian">
+  <div class="wrap">
+    <a href="#a">Tujuan</a><a href="#b">Petunjuk</a><a href="#c">Aktivitas 1</a><a href="#d">Aktivitas 2</a>
+    <a href="#e">Aktivitas 3</a><a href="#f">Aktivitas 4</a><a href="#g">Tantangan</a><a href="#h">Think-Pair-Share</a>
+    <a href="#i">Refleksi</a><a href="#j">Penilaian Diri</a><a href="#k">Rubrik</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="a">
+  <h2><span>A.</span>Tujuan Pembelajaran</h2>
+  <p class="lead">Setelah menyelesaikan LKPD ini, peserta didik mampu:</p>
+  <ol class="goal">
+    <li>membedakan String dan Number;</li>
+    <li>menjelaskan bahwa <code>prompt()</code> menghasilkan String;</li>
+    <li>menggunakan <code>Number()</code> dan <code>String()</code>;</li>
+    <li>menganalisis kesalahan akibat tipe data; dan</li>
+    <li>membuat program input dan perhitungan sederhana.</li>
+  </ol>
+</section>
+
+<section id="b">
+  <h2><span>B.</span>Petunjuk Kerja</h2>
+  <ul class="clean">
+    <li>Kerjakan mandiri terlebih dahulu.</li>
+    <li>Prediksi hasil sebelum menjalankan kode.</li>
+    <li>Jalankan kode dan amati.</li>
+    <li>Diskusikan melalui Think Pair Share.</li>
+    <li>Simpan file sebagai <code>lkpd_string_number_hilda.js</code>.</li>
+  </ul>
+</section>
+
+<section id="c">
+  <h2><span>C.</span>Aktivitas 1 — Eksperimen 10 + 20</h2>
+  <p class="lead">Jangan jalankan terlebih dahulu. Prediksikan hasil:</p>
+<pre><span class="k">let</span> a = <span class="s">"10"</span>;
+<span class="k">let</span> b = <span class="s">"20"</span>;
+console.<span class="f">log</span>(a + b);</pre>
+  <div class="tbl"><table>
+    <tr><th>Pertanyaan</th><th>Jawaban Kamu</th></tr>
+    <tr><td>Apa output program?</td><td class="ans"><b>1020</b></td></tr>
+    <tr><td>Mengapa hasil tersebut terjadi?</td><td class="ans">Karena <code>a</code> dan <code>b</code> berisi String (teks), bukan angka. Operator <code>+</code> pada String berfungsi menggabungkan teks (konkatenasi), sehingga "10" digabung dengan "20" menjadi "1020", bukan dijumlahkan menjadi 30.</td></tr>
+    <tr><td>Apakah a dan b bertipe Number?</td><td class="ans"><b>Bukan.</b> Keduanya bertipe String karena nilainya ditulis di dalam tanda kutip ("10" dan "20").</td></tr>
+  </table></div>
+  <p class="q">Uji sekarang. Apakah prediksimu benar? Jelaskan.</p>
+  <div class="answer">Ya, prediksiku benar. Setelah kode dijalankan, console menampilkan <b>1020</b>. Hasil ini membuktikan bahwa nilai yang diapit tanda kutip dianggap sebagai String, sehingga operator <code>+</code> menyambung teks dan tidak menjumlahkan angka.</div>
+  <div class="output"><em>Output</em>1020</div>
+  <img src="TANGKAP LAYAR/akt1 lkpd3.png" alt="kode1">
+</section>
+
+<section id="d">
+  <h2><span>D.</span>Aktivitas 2 — Menemukan Tipe Data</h2>
+  <p class="lead">Jalankan:</p>
+<pre><span class="k">let</span> nama = <span class="s">"Asep"</span>;
+<span class="k">let</span> umur = <span class="n">16</span>;
+console.<span class="f">log</span>(<span class="k">typeof</span> nama);
+console.<span class="f">log</span>(<span class="k">typeof</span> umur);</pre>
+  <div class="tbl"><table>
+    <tr><th>Variabel</th><th>Prediksi</th><th>Hasil typeof</th><th>Kesimpulan</th></tr>
+    <tr><td>nama</td><td class="ans">string</td><td class="ans"><b>string</b></td><td class="ans">Teks yang ditulis dengan tanda kutip bertipe String.</td></tr>
+    <tr><td>umur</td><td class="ans">number</td><td class="ans"><b>number</b></td><td class="ans">Angka tanpa tanda kutip bertipe Number.</td></tr>
+  </table></div>
+  <p class="q">Temuan: Apa perbedaan String dan Number berdasarkan eksperimenmu?</p>
+  <div class="answer">String adalah tipe data teks yang ditulis di dalam tanda kutip (contoh: "Asep") dan tidak bisa dihitung secara matematis; jika dijumlahkan, nilainya digabung. Number adalah tipe data angka tanpa tanda kutip (contoh: 16) yang dapat dihitung secara matematis (dijumlah, dikurang, dikali, dibagi).</div>
+  <div class="output"><em>Output</em>string<br><em>Output</em>number</div>
+  <img src="TANGKAP LAYAR/akt2 lkpd3.png" alt="kode2">
+</section>
+
+<section id="e">
+  <h2><span>E.</span>Aktivitas 3 — Konversi String Menjadi Number</h2>
+  <p class="lead">Perbaiki program agar menghasilkan 30. Gunakan <code>Number()</code>:</p>
+<pre><span class="k">let</span> a = <span class="s">"10"</span>;
+<span class="k">let</span> b = <span class="s">"20"</span>;
+<span class="k">let</span> hasil = <span class="f">Number</span>(a) + <span class="f">Number</span>(b);
+console.<span class="f">log</span>(hasil);</pre>
+  <div class="answer"><b>Isian:</b> <code>let hasil = Number(a) + Number(b);</code><br><b>Catat hasil program:</b> <b>30</b></div>
+  <div class="output"><em>Output</em>30</div>
+  <img src="TANGKAP LAYAR/akt3 lkpd3.png" alt="kode3"
+</section>
+
+<section id="f">
+  <h2><span>F.</span>Aktivitas 4 — Program Kasir Sederhana</h2>
+  <p class="lead">Buat program yang meminta harga barang dan jumlah barang melalui <code>prompt()</code>, mengubah keduanya menjadi Number, lalu menghitung total harga.</p>
+<pre><span class="k">let</span> harga = <span class="f">Number</span>(<span class="f">prompt</span>(<span class="s">"Masukkan harga: "</span>));
+<span class="k">let</span> jumlah = <span class="f">Number</span>(<span class="f">prompt</span>(<span class="s">"Masukkan jumlah: "</span>));
+<span class="k">let</span> total = harga * jumlah;
+console.<span class="f">log</span>(<span class="s">"Total belanja = "</span> + total);</pre>
+  <div class="answer"><b>Isian:</b> <code>let total = harga * jumlah;</code></div>
+  <div class="tbl"><table>
+    <tr><th>Input Uji</th><th>Nilai</th></tr>
+    <tr><td>Harga</td><td class="ans">Rp 5.000</td></tr>
+    <tr><td>Jumlah</td><td class="ans">3</td></tr>
+    <tr><td>Total seharusnya</td><td class="ans"><b>Rp 15.000</b> (5.000 × 3)</td></tr>
+    <tr><td>Total program</td><td class="ans"><b>Rp 15.000</b></td></tr>
+  </table></div>
+  <div class="output"><em>Output</em>Total belanja = 15000</div>
+  <img src="TANGKAP LAYAR/akt4 lkpd3.png" alt="kode4">
+</section>
+
+<section id="g">
+  <h2><span>G.</span>Tantangan — Program Hitung Nilai</h2>
+  <p class="lead">Buat program dengan input nilai tugas, UTS, dan UAS. Konversikan semua input menggunakan <code>Number()</code>, lalu hitung rata-rata dengan rumus (tugas + UTS + UAS) / 3.</p>
+  <p class="q">Algoritma saya:</p>
+  <div class="answer"><ol>
+    <li>Mulai, lalu minta input nilai tugas, UTS, dan UAS menggunakan <code>prompt()</code>.</li>
+    <li>Ubah ketiga input (String) menjadi Number menggunakan <code>Number()</code>.</li>
+    <li>Hitung rata-rata dengan rumus (tugas + UTS + UAS) / 3 dan simpan ke variabel <code>rata</code>.</li>
+    <li>Tampilkan hasil rata-rata dengan <code>console.log()</code>, lalu selesai.</li>
+  </ol></div>
+  <p class="q">Kode program:</p>
+<pre><span class="k">let</span> tugas = <span class="f">Number</span>(<span class="f">prompt</span>(<span class="s">"Masukkan nilai tugas: "</span>));
+<span class="k">let</span> uts   = <span class="f">Number</span>(<span class="f">prompt</span>(<span class="s">"Masukkan nilai UTS: "</span>));
+<span class="k">let</span> uas   = <span class="f">Number</span>(<span class="f">prompt</span>(<span class="s">"Masukkan nilai UAS: "</span>));
+
+<span class="k">let</span> rata = (tugas + uts + uas) / <span class="n">3</span>;
+console.<span class="f">log</span>(<span class="s">"Nilai rata-rata = "</span> + rata);</pre>
+  <div class="hint">Contoh uji: tugas 80, UTS 90, UAS 70 → (80 + 90 + 70) / 3 = <b>80</b></div>
+<img src="TANGKAP LAYAR/tantangan lkpd3.png" alt="kode5">
+</section>
+
+<section id="h">
+  <h2><span>H.</span>Think — Pair — Share</h2>
+  <div class="tbl"><table>
+    <tr><th>Pertanyaan</th><th>Jawaban</th></tr>
+    <tr><td>Mengapa prompt() perlu dikonversi jika hasilnya ingin dihitung?</td><td class="ans">Karena <code>prompt()</code> selalu menghasilkan String, sekalipun yang diketik adalah angka. Agar bisa dihitung secara matematis, String itu harus diubah dulu menjadi Number dengan <code>Number()</code>.</td></tr>
+    <tr><td>Apa perbedaan "10" dengan 10?</td><td class="ans">"10" adalah String (teks) sehingga jika dijumlahkan akan digabung, sedangkan 10 adalah Number (angka) yang bisa dihitung. Contoh: "10" + "20" = "1020", tetapi 10 + 20 = 30.</td></tr>
+    <tr><td>Apa yang terjadi jika lupa Number()?</td><td class="ans">Nilai input tetap bertipe String, sehingga operator <code>+</code> menggabungkan teks dan hasil perhitungan menjadi salah (misalnya 5 + 3 menjadi "53").</td></tr>
+  </table></div>
+  <p class="q">Pair: Bandingkan jawaban dengan teman. Apakah sama? Mengapa bisa berbeda?</p>
+  <div class="answer">Inti jawabannya sama, yaitu <code>prompt()</code> menghasilkan String dan perlu <code>Number()</code> untuk perhitungan. Perbedaan hanya pada pilihan kata dan contoh yang dipakai, karena setiap orang menjelaskan dengan bahasa dan contoh sendiri.</div>
+  <p class="q">Share: Sampaikan satu temuan penting kepada kelas.</p>
+  <div class="answer">Temuan pentingku: tanda kutip menentukan tipe data. Nilai yang berasal dari <code>prompt()</code> selalu String, jadi wajib dikonversi dengan <code>Number()</code> sebelum dihitung agar hasilnya tidak berupa gabungan teks.</div>
+</section>
+
+<section id="i">
+  <h2><span>I.</span>Refleksi 3–2–1</h2>
+  <p class="q">3 hal yang saya pahami:</p>
+  <div class="answer"><ol>
+    <li>String adalah teks dalam tanda kutip, Number adalah angka yang bisa dihitung.</li>
+    <li><code>prompt()</code> selalu menghasilkan String, walaupun yang diketik berupa angka.</li>
+    <li><code>Number()</code> dipakai untuk mengubah String menjadi Number agar perhitungan benar.</li>
+  </ol></div>
+  <p class="q">2 hal yang masih membingungkan:</p>
+  <div class="answer"><ol>
+    <li>Apa yang terjadi jika <code>Number()</code> diberi teks yang bukan angka, misalnya "abc"?</li>
+    <li>Kapan sebaiknya memakai <code>String()</code> dibandingkan menambahkan tanda kutip langsung?</li>
+  </ol></div>
+  <p class="q">1 hal yang ingin saya coba pada program berikutnya:</p>
+  <div class="answer">Membuat program kalkulator sederhana (tambah, kurang, kali, bagi) yang menerima dua angka dari <code>prompt()</code>.</div>
+</section>
+
+<section id="j">
+  <h2><span>J.</span>Penilaian Diri</h2>
+  <div class="tbl"><table>
+    <tr><th>Pernyataan</th><th class="ctr">Ya</th><th class="ctr">Belum</th></tr>
+    <tr><td style="width:auto;color:var(--text)">Saya dapat membedakan String dan Number.</td><td class="ctr chk">☑</td><td class="ctr">☐</td></tr>
+    <tr><td style="width:auto;color:var(--text)">Saya memahami prompt() menghasilkan String.</td><td class="ctr chk">☑</td><td class="ctr">☐</td></tr>
+    <tr><td style="width:auto;color:var(--text)">Saya dapat menggunakan Number().</td><td class="ctr chk">☑</td><td class="ctr">☐</td></tr>
+    <tr><td style="width:auto;color:var(--text)">Saya dapat menggunakan String().</td><td class="ctr chk">☑</td><td class="ctr">☐</td></tr>
+    <tr><td style="width:auto;color:var(--text)">Saya dapat menemukan kesalahan tipe data.</td><td class="ctr chk">☑</td><td class="ctr">☐</td></tr>
+    <tr><td style="width:auto;color:var(--text)">Saya dapat membuat program input dan hitung sederhana.</td><td class="ctr chk">☑</td><td class="ctr">☐</td></tr>
+  </table></div>
+</section>
+
+<section id="k">
+  <h2><span>K.</span>Rubrik Penilaian Praktik</h2>
+  <div class="tbl"><table style="min-width:760px">
+    <tr><th>Aspek</th><th>4 — Sangat Baik</th><th>3 — Baik</th><th>2 — Cukup</th><th>1 — Perlu Bimbingan</th></tr>
+    <tr><td>Tipe data</td><td>Menjelaskan dan memberi contoh.</td><td>Membedakan String/Number.</td><td>Masih ada kekeliruan.</td><td>Belum memahami.</td></tr>
+    <tr><td>Konversi</td><td>Tepat dan mandiri.</td><td>Benar dengan sedikit arahan.</td><td>Beberapa kesalahan.</td><td>Belum mampu.</td></tr>
+    <tr><td>Program</td><td>Berjalan benar dan rapi.</td><td>Sedikit kesalahan.</td><td>Berjalan sebagian.</td><td>Belum berjalan.</td></tr>
+    <tr><td>Pemecahan masalah</td><td>Menemukan dan memperbaiki error.</td><td>Mampu dengan sedikit bantuan.</td><td>Perlu banyak bantuan.</td><td>Belum mampu.</td></tr>
+  </table></div>
+  <p class="q">Catatan Guru:</p>
+  <div class="hint">Diisi oleh guru.</div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Hilda Maulida</strong><br>
+    X PPLG 2 / No. Absen 13 · SMKN 1 Garut · 29 Oktober 2026
+  </div>
+</footer>
+
+</body>
+</html>
